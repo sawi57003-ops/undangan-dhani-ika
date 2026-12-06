@@ -467,6 +467,24 @@
       @keyframes spinDisc { to { transform: rotate(360deg); } }
       #ytHolder { position: fixed; width: 2px; height: 2px; left: -10px; top: -10px; opacity: 0.01; pointer-events: none; overflow: hidden; }
 
+      /* ============ AUTO-SCROLL BUTTON ============ */
+      #scrollBtn {
+        position: fixed; z-index: 80;
+        right: max(14px, calc(50% - 226px)); bottom: calc(158px + env(safe-area-inset-bottom));
+        width: 52px; height: 52px; border-radius: 50%;
+        background: var(--char);
+        border: 1.5px solid rgba(255, 255, 255, 0.4); color: #ffffff;
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+      body.opened #scrollBtn { display: flex; }
+      #scrollBtn svg { width: 22px; height: 22px; }
+      #scrollBtn .icon-pause { display: none; }
+      #scrollBtn.on { background: var(--sage-deep); border-color: rgba(255, 255, 255, 0.65); }
+      #scrollBtn.on .icon-pause { display: block; }
+      #scrollBtn.on .icon-play { display: none; }
+
       /* ============ BOTTOM NAV ============ */
       #bottomNav {
         position: fixed; z-index: 90; left: 50%; transform: translateX(-50%);
@@ -856,6 +874,12 @@
       <svg class="icon-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" opacity="0.45"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
 
+    <!-- AUTO-SCROLL TOGGLE -->
+    <button id="scrollBtn" type="button" aria-label="Nyalakan gulir otomatis" aria-pressed="false">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 6 6 6-6"/><path d="m6 13 6 6 6-6"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+
     <!-- BOTTOM NAV -->
     <nav id="bottomNav" aria-label="Navigasi undangan">
       <ul>
@@ -1200,6 +1224,95 @@
             if (s) spy.observe(s);
           });
         }
+      })();
+    </script>
+
+    <script>
+      /* ---------- Auto-scroll (gulir otomatis) ---------- */
+      (function () {
+        "use strict";
+        var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var btn = document.getElementById("scrollBtn");
+        var openBtn = document.getElementById("openBtn");
+        var root = document.documentElement;
+        var SPEED = 45; /* px per detik — perlahan & halus */
+        var START_DELAY = 3000; /* mulai 3 detik setelah undangan dibuka */
+        var running = false, interacted = false;
+        var rafId = null, lastTs = 0, posY = 0, startTimer = null;
+
+        function maxY() {
+          return Math.max(0, root.scrollHeight - window.innerHeight);
+        }
+        function setBtn() {
+          btn.classList.toggle("on", running);
+          btn.setAttribute("aria-pressed", running ? "true" : "false");
+          btn.setAttribute("aria-label", running ? "Matikan gulir otomatis" : "Nyalakan gulir otomatis");
+        }
+        function step(ts) {
+          if (!running) return;
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(0.05, (ts - lastTs) / 1000);
+          lastTs = ts;
+          /* Posisi berubah bukan oleh kami = tamu scroll sendiri: berhenti, jangan melawan */
+          if (Math.abs(window.scrollY - posY) > 3) { stop(); return; }
+          posY += SPEED * dt;
+          if (posY >= maxY()) {
+            posY = maxY();
+            window.scrollTo(0, posY);
+            stop();
+            return;
+          }
+          window.scrollTo(0, posY);
+          rafId = requestAnimationFrame(step);
+        }
+        function start() {
+          if (running) return;
+          /* Sudah di paling bawah: mulai lagi dari atas */
+          if (window.scrollY >= maxY() - 2) window.scrollTo(0, 0);
+          posY = window.scrollY;
+          lastTs = 0;
+          running = true;
+          /* Matikan smooth-scroll CSS selama gulir otomatis agar tidak saling melawan */
+          root.style.scrollBehavior = "auto";
+          setBtn();
+          rafId = requestAnimationFrame(step);
+        }
+        function stop() {
+          if (!running) return;
+          running = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          root.style.scrollBehavior = "";
+          setBtn();
+        }
+
+        /* Sentuhan / scroll manual / klik / tombol keyboard dari tamu menghentikan gulir.
+           Tombol gulir itu sendiri dikecualikan agar bisa dipakai untuk mematikan. */
+        function onInteract(e) {
+          if (e.target && btn.contains(e.target)) return;
+          interacted = true;
+          stop();
+        }
+        window.addEventListener("touchstart", onInteract, { passive: true });
+        window.addEventListener("touchmove", onInteract, { passive: true });
+        window.addEventListener("wheel", onInteract, { passive: true });
+        window.addEventListener("pointerdown", onInteract, true);
+        window.addEventListener("keydown", onInteract, true);
+
+        btn.addEventListener("click", function () {
+          interacted = false;
+          if (running) stop(); else start();
+        });
+
+        /* Mulai otomatis beberapa detik setelah sampul dibuka */
+        openBtn.addEventListener("click", function () {
+          interacted = false;
+          if (REDUCED) return;
+          if (startTimer) clearTimeout(startTimer);
+          startTimer = setTimeout(function () {
+            if (!interacted && document.body.classList.contains("opened")) start();
+          }, START_DELAY);
+        });
       })();
     </script>
   </body>
