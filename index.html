@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -19,8 +19,8 @@
         --char: #1d1d1d;
         --char-2: #2a2a2a;
         --ink: #262626;
-        --ink-soft: #575757;
-        --faint: #8b8b8b;
+        --ink-soft: #4a4a4a;
+        --faint: #767676;
         --line: #dbdbd6;
         --mist: #f4f4f1;
         --paper: #ffffff;
@@ -35,7 +35,8 @@
         margin: 0;
         background: #131313;
         color: var(--ink);
-        font-family: "Cormorant Garamond", Georgia, serif;
+        font-family: "Lora", Georgia, serif;
+        font-variant-numeric: lining-nums;
         -webkit-font-smoothing: antialiased;
       }
       body.locked { overflow: hidden; }
@@ -70,7 +71,7 @@
       .loader-text .names { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 2.2rem; line-height: 1.1; color: #ffffff; letter-spacing: 0.02em; }
       .loader-text .names em { font-style: italic; font-weight: 500; color: #cfcfcf; }
       .loader-text .date {
-        margin-top: 10px; font-family: "Cormorant Garamond", serif; font-size: 0.95rem; font-weight: 600;
+        margin-top: 10px; font-family: "Lora", Georgia, serif; font-size: 0.95rem; font-weight: 600;
         letter-spacing: 0.42em; text-indent: 0.42em; color: #bdbdbd;
       }
 
@@ -106,7 +107,7 @@
         color: #ffffff;
       }
       .cover-kicker {
-        font-family: "Cormorant Garamond", serif; font-size: 0.86rem; font-weight: 600;
+        font-family: "Lora", Georgia, serif; font-size: 0.86rem; font-weight: 600;
         letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase; color: #ffffff; margin: 0;
       }
       .cover-names {
@@ -116,7 +117,7 @@
       }
       .cover-names em { font-style: italic; font-weight: 500; font-size: 1.18em; color: #e8e8e8; }
       .cover-date {
-        font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500;
+        font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500;
         font-size: 1.35rem; letter-spacing: 0.1em; color: #f0f0f0; margin: 2px 0 30px;
       }
       .cover-guest { margin-bottom: 22px; font-size: 1.12rem; line-height: 1.45; }
@@ -125,7 +126,7 @@
       .cover-guest .note { display: block; margin-top: 8px; font-size: 0.94rem; font-style: italic; color: rgba(255, 255, 255, 0.72); }
       .btn-open {
         display: inline-flex; align-items: center; gap: 10px;
-        font-family: "Cormorant Garamond", serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.08em;
+        font-family: "Lora", Georgia, serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.08em;
         color: var(--char); background: #ffffff;
         border: 1px solid #ffffff; border-radius: 999px; padding: 12px 32px; min-height: 3rem;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -170,7 +171,7 @@
       }
 
       .kicker {
-        font-family: "Cormorant Garamond", serif; font-size: 0.78rem; font-weight: 600;
+        font-family: "Lora", Georgia, serif; font-size: 0.78rem; font-weight: 600;
         letter-spacing: 0.44em; text-indent: 0.44em; text-transform: uppercase; color: var(--faint);
         margin: 0 0 10px;
       }
@@ -203,7 +204,7 @@
       }
       .hero-inner { position: relative; z-index: 1; }
       .hero-label {
-        font-family: "Cormorant Garamond", serif; font-size: 0.84rem; font-weight: 600;
+        font-family: "Lora", Georgia, serif; font-size: 0.84rem; font-weight: 600;
         letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase; color: rgba(255, 255, 255, 0.88); margin: 0 0 26px;
         text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
       }
@@ -220,7 +221,7 @@
       }
       .hero-names em { font-style: italic; font-weight: 500; font-size: 1.16em; color: #e6e6e6; }
       .hero-date {
-        font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500;
+        font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500;
         font-size: 1.5rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.92); margin: 0;
         text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
       }
@@ -252,12 +253,12 @@
       .pill-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px 999px 11px 11px; }
       .pill-photo.dhani img { object-position: center 16%; }
       .pill-photo.ika img { object-position: center 12%; }
-      .pname { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 1.78rem; line-height: 1.15; color: var(--ink); margin: 0 0 6px; }
+      .pname { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.78rem; line-height: 1.15; color: var(--ink); margin: 0 0 6px; }
       .pparents { font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); margin: 0; }
       .pparents em { font-style: italic; font-weight: 500; }
       .ig-pill {
         display: inline-flex; align-items: center; gap: 7px; margin-top: 13px;
-        font-family: "Cormorant Garamond", serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em;
+        font-family: "Lora", Georgia, serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em;
         color: var(--ink); text-decoration: none;
         background: #ffffff; border: 1.5px solid var(--char); border-radius: 999px; padding: 7px 18px; min-height: 2.4rem;
         transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
@@ -295,19 +296,19 @@
       }
       .event h3 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 2.05rem; letter-spacing: 0.01em; color: var(--ink); margin: 0; }
       .event .edate {
-        font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.02rem;
+        font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.02rem;
         letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: var(--ink); margin: 0 0 6px;
       }
       .event .etime { font-size: 1.2rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 18px; }
       .pin-div { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px auto 14px; }
       .pin-div::before, .pin-div::after { content: ""; height: 1px; width: 62px; background: #c4c4c4; }
       .pin-div svg { width: 19px; height: 19px; color: #6d6d6d; flex: none; }
-      .event .eaddr { font-size: 1.14rem; font-weight: 500; line-height: 1.6; color: var(--ink); margin: 0 auto 6px; max-width: 34ch; }
+      .event .eaddr { font-size: 1.14rem; font-weight: 600; line-height: 1.6; color: var(--ink); margin: 0 auto 6px; max-width: 34ch; }
       .event .swans { width: 138px; margin-top: 16px; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
       .btn {
         display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-        font-family: "Cormorant Garamond", serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
+        font-family: "Lora", Georgia, serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
         border-radius: 999px; padding: 10px 22px; min-height: 2.75rem;
         transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
       }
@@ -343,9 +344,9 @@
         padding: 16px 4px 13px; color: #ffffff;
         box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
       }
-      .cd-num { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 2rem; line-height: 1; color: #ffffff; }
+      .cd-num { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1; color: #ffffff; }
       .cd-lab {
-        font-family: "Cormorant Garamond", serif; font-size: 0.7rem; font-weight: 600;
+        font-family: "Lora", Georgia, serif; font-size: 0.7rem; font-weight: 600;
         letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase; margin-top: 7px; color: rgba(255, 255, 255, 0.62);
       }
       .cd-cell.tick .cd-num { animation: pulseNum 0.55s ease; }
@@ -376,11 +377,11 @@
       form.rsvp { max-width: 420px; margin: 8px auto 0; text-align: left; }
       .field { margin-bottom: 16px; }
       .field label.flab, .field span.flab {
-        display: block; font-family: "Cormorant Garamond", serif; font-size: 0.82rem; font-weight: 600;
+        display: block; font-family: "Lora", Georgia, serif; font-size: 0.82rem; font-weight: 600;
         letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px;
       }
       .field input[type="text"], .field textarea {
-        width: 100%; font-family: "Cormorant Garamond", serif; font-size: 1.12rem; font-weight: 500; color: var(--ink);
+        width: 100%; font-family: "Lora", Georgia, serif; font-size: 1.12rem; font-weight: 500; color: var(--ink);
         background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
         outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
@@ -389,7 +390,7 @@
       .attend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .attend label {
         display: flex; align-items: center; justify-content: center; gap: 8px;
-        font-family: "Cormorant Garamond", serif; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.03em;
+        font-family: "Lora", Georgia, serif; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.03em;
         background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px;
         padding: 12px 10px; min-height: 3rem; cursor: pointer; color: var(--ink-soft);
         transition: all 0.2s ease;
@@ -407,7 +408,7 @@
       .wish .whead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
       .wish .wname { font-weight: 700; font-size: 1.12rem; color: var(--ink); }
       .wish .wbadge {
-        font-family: "Cormorant Garamond", serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        font-family: "Lora", Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
         padding: 4px 10px; border-radius: 999px; flex: none;
       }
       .wish .wbadge.hadir { background: rgba(29, 29, 29, 0.08); color: var(--ink); }
@@ -424,7 +425,7 @@
       .closing-sign { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 2.6rem; color: var(--ink); margin: 8px 0 0; }
       .closing-sign em { font-style: italic; font-weight: 500; color: #4c5548; }
       .foot-note {
-        font-family: "Cormorant Garamond", serif; font-size: 0.78rem; font-weight: 600;
+        font-family: "Lora", Georgia, serif; font-size: 0.78rem; font-weight: 600;
         letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint);
         padding: 26px 0 calc(176px + env(safe-area-inset-bottom)); text-align: center; margin: 0;
       }
@@ -500,7 +501,7 @@
       #bottomNav a {
         display: flex; flex-direction: column; align-items: center; gap: 3px;
         color: #c9c9c9; text-decoration: none; padding: 7px 2px 5px; min-height: 3rem;
-        font-family: "Cormorant Garamond", serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+        font-family: "Lora", Georgia, serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
         border-radius: 999px; transition: color 0.2s ease, background 0.2s ease;
       }
       #bottomNav a svg { width: 19px; height: 19px; }
